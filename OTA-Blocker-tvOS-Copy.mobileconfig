@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadContent</key>
+			<array>
+				<dict>
+					<key>DefaultsData</key>
+					<dict>
+						<key>SeedGroup</key>
+						<string>PublicBeta</string>
+					</dict>
+					<key>DefaultsDomainName</key>
+					<string>.GlobalPreferences</string>
+				</dict>
+				<dict>
+					<key>DefaultsData</key>
+					<dict>
+						<key>SeedProgram</key>
+						<string>DeveloperSeed</string>
+					</dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.seeding</string>
+				</dict>
+				<dict>
+					<key>DefaultsData</key>
+					<dict>
+						<key>MobileAssetAssetAudience</key>
+						<string>ebd90ea1-6216-4a7c-920e-666faccb2d50</string>
+						<key>MobileAssetSUAllowOSVersionChange</key>
+						<true/>
+						<key>MobileAssetSUAllowSameVersionFullReplacement</key>
+						<true/>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.MobileSoftwareUpdate.UpdateBrain</key>
+						<string>https://mesu.apple.com/assets/tvOS11DeveloperSeed</string>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.SoftwareUpdate</key>
+						<string>https://mesu.apple.com/assets/tvOS11DeveloperSeed</string>
+					</dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.MobileAsset</string>
+				</dict>
+			</array>
+			<key>PayloadDescription</key>
+			<string>Experimental unsigned copy of the tvOS beta profile method: points the MobileAsset software-update catalog to the tvOS seed catalog. iOS normally only honours com.apple.defaults.managed from Apple-signed profiles, so this will most likely be ignored.</string>
+			<key>PayloadDisplayName</key>
+			<string>OTA Blocker (tvOS method copy)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.mr3242.ota-blocker.tvos-copy</string>
+			<key>PayloadOrganization</key>
+			<string>Mr_3242</string>
+			<key>PayloadType</key>
+			<string>com.apple.defaults.managed</string>
+			<key>PayloadUUID</key>
+			<string>2EF265DA-2D8D-4126-8BFE-9EBED3664B06</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Experimental unsigned copy of the Apple tvOS beta profile structure (no DNS). Not signed by Apple: iOS will most likely ignore the defaults payload. Remove the profile to undo.</string>
+	<key>PayloadDisplayName</key>
+	<string>OTA Blocker (tvOS method copy, experimental)</string>
+	<key>PayloadIdentifier</key>
+	<string>com.mr3242.ota-blocker.tvos-copy.profile</string>
+	<key>PayloadOrganization</key>
+	<string>Mr_3242</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>6BD9E458-1D43-4697-A327-311BB6A30ADB</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
