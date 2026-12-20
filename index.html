@@ -20,24 +20,20 @@
   <h1>OTA Blocker Profile</h1>
 
   <div class="warn">
-    <strong>Open this page in Safari first.</strong> Profile buttons do nothing inside WhatsApp, Discord, TikTok or other in-app browsers.
-    If you opened this link from an app: tap the <strong>•••</strong> / share button, choose <strong>Open in Safari</strong>, or copy this address and paste it into Safari:<br>
+    <strong>Open this page in Safari first.</strong> Profile installation does not work inside WhatsApp, Discord, TikTok or other in-app browsers.
+    If you opened this link from an app, copy this address and paste it into Safari:<br>
     <code>https://mr3242-scripter.github.io/OTA-Blocker-Profile/</code>
   </div>
 
-  <p>Then tap <strong>one</strong> button below. iOS will ask to download the configuration profile, and it must be installed from Settings within 8 minutes.</p>
+  <p>Tap the button below. iOS will ask to download the Apple-signed tvOS 26 profile, then install it from Settings within 8 minutes.</p>
 
-  <a class="btn" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker-tvOS.mobileconfig">Install the tvOS 26 profile (Apple-signed, recommended)</a>
-  <p>That profile is Apple-signed and marked &ldquo;Do not distribute&rdquo;, so it is linked from betaprofiles.dev, not hosted here. It is the only method that makes Software Update say &ldquo;iOS is up to date&rdquo;.
-  If the direct button does nothing in Safari, use their install page instead: <a href="https://betaprofiles.dev/install/block-ota/">betaprofiles.dev/install/block-ota</a></p>
+  <a class="btn" href="https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig">Install the tvOS 26 profile</a>
 
-
-  <a class="btn" style="background:#8e8e93" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker-tvOS.mobileconfig">Install the tvOS-method copy (experimental, likely ignored)</a>
-  <p>The tvOS profile uses no DNS: it is an Apple-signed <code>com.apple.defaults.managed</code> payload pointing the update catalog to tvOS. iOS only honours that payload from Apple-signed profiles, so this unsigned copy will most likely do nothing. Test one profile at a time, never together.</p>
+  <p>That profile is Apple-signed and marked &ldquo;Do not distribute&rdquo;, so it is linked directly from betaprofiles.dev, not hosted in this repository. It makes Software Update say &ldquo;iOS is up to date&rdquo;.</p>
 
   <ol>
-    <li>Tap <strong>Allow</strong> when iOS asks to download the profile. If Safari saves it as a file instead, open it from Safari Downloads / the Files app and tap the <code>.mobileconfig</code> file.</li>
-    <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm. &ldquo;Not Signed&rdquo; is expected for the homemade profiles. Only one downloaded profile can wait at a time, and it is deleted after 8 minutes if not installed.</li>
+    <li>Tap <strong>Allow</strong> when iOS asks to download the profile.</li>
+    <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm.</li>
     <li>Restart your iPhone.</li>
     <li>Check <strong>Settings &rarr; General &rarr; Software Update</strong>.</li>
   </ol>
