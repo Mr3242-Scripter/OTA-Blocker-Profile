@@ -9,39 +9,45 @@
   main{max-width:560px;margin:0 auto}
   h1{font-size:28px}
   .btn{display:block;text-align:center;background:#007aff;color:#fff;text-decoration:none;font-size:20px;font-weight:600;padding:18px;border-radius:14px;margin:24px 0}
-  .warn{background:#fff4e5;border:1px solid #f0c36d;border-radius:12px;padding:14px}
+  .warn{background:#fff4e5;border:1px solid #f0c36d;border-radius:12px;padding:14px;margin:18px 0}
   ol{padding-left:22px}
+  code{word-break:break-all}
   @media (prefers-color-scheme:dark){body{background:#000;color:#fff}.warn{background:#2a210f}}
 </style>
 </head>
 <body>
 <main>
   <h1>OTA Blocker Profile</h1>
-  <p>Tap the button below <strong>in Safari on your iPhone</strong>. iOS will ask to download the configuration profile.</p>
+
+  <div class="warn">
+    <strong>Open this page in Safari first.</strong> Profile buttons do nothing inside WhatsApp, Discord, TikTok or other in-app browsers.
+    If you opened this link from an app: tap the <strong>•••</strong> / share button, choose <strong>Open in Safari</strong>, or copy this address and paste it into Safari:<br>
+    <code>https://mr3242-scripter.github.io/OTA-Blocker-Profile/</code>
+  </div>
+
+  <p>Then tap <strong>one</strong> button below. iOS will ask to download the configuration profile, and it must be installed from Settings within 8 minutes.</p>
 
   <a class="btn" href="https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig">Install the tvOS 26 profile (Apple-signed, recommended)</a>
-  <p>That profile is Apple-signed and marked &ldquo;Do not distribute&rdquo;, so it is linked from betaprofiles.dev, not hosted here. It is the only method that makes Software Update say &ldquo;iOS is up to date&rdquo;.</p>
-  <a class="btn" style="background:#5856d6" href="OTA-Blocker.mobileconfig">Install the DNS profile</a>
-  <a class="btn" style="background:#8e8e93" href="OTA-Blocker-tvOS-Copy.mobileconfig">Install the tvOS-method copy (experimental, likely ignored)</a>
+  <p>That profile is Apple-signed and marked &ldquo;Do not distribute&rdquo;, so it is linked from betaprofiles.dev, not hosted here. It is the only method that makes Software Update say &ldquo;iOS is up to date&rdquo;.
+  If the direct button does nothing in Safari, use their install page instead: <a href="https://betaprofiles.dev/install/block-ota/">betaprofiles.dev/install/block-ota</a></p>
+
+  <a class="btn" style="background:#5856d6" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig">Install the DNS profile (tested: Software Update loops)</a>
+  <p><strong>Tested on iOS 27.0:</strong> this DNS profile blocks the update check, but Software Update keeps spinning / loading and never says &ldquo;iOS is up to date&rdquo;. Use the tvOS profile above for the clean result.</p>
+
+  <a class="btn" style="background:#8e8e93" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker-tvOS-Copy.mobileconfig">Install the tvOS-method copy (experimental, likely ignored)</a>
   <p>The tvOS profile uses no DNS: it is an Apple-signed <code>com.apple.defaults.managed</code> payload pointing the update catalog to tvOS. iOS only honours that payload from Apple-signed profiles, so this unsigned copy will most likely do nothing. Test one profile at a time, never together.</p>
 
   <ol>
     <li>Tap <strong>Allow</strong> when iOS asks to download the profile.</li>
-    <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm. &ldquo;Not Signed&rdquo; is expected for this homemade profile.</li>
+    <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm. &ldquo;Not Signed&rdquo; is expected for the homemade profiles. Only one downloaded profile can wait at a time, and it is deleted after 8 minutes if not installed.</li>
     <li>Restart your iPhone.</li>
     <li>Check <strong>Settings &rarr; General &rarr; Software Update</strong>.</li>
   </ol>
 
-  <div class="warn">
-    <strong>Experimental:</strong> this DNS profile is not tested on a real device and iOS may fall back to normal DNS.
-    If an update still shows up, use the proven Apple-signed tvOS profile instead:
-    <a href="https://raw.githubusercontent.com/Mr3242-Scripter/OTA-Blocker-Profile/refs/heads/main/OTA-Blocker-tvOS.mobileconfig">betaprofiles.dev/install/block-ota</a>
-  </div>
-
   <p>Before installing: turn off automatic updates, delete any already-downloaded iOS update, and set Beta Updates to Off.
   To remove: <strong>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; Remove Profile</strong>, then restart.</p>
 
-  <p><a href="https://raw.githubusercontent.com/Mr3242-Scripter/OTA-Blocker-Profile/refs/heads/main/OTA-Blocker-tvOS.mobileconfig">Source code on GitHub</a></p>
+  <p><a href="https://github.com/Mr3242-Scripter/OTA-Blocker-Profile">Source code on GitHub</a></p>
 </main>
 </body>
 </html>
