@@ -39,15 +39,43 @@ For reference only, this repo also contains `OTA-Blocker-tvOS.mobileconfig`: an 
    - Direct profile link: https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig
    - **v1 looped forever** because its endpoint was `https://mesu.apple.com/dns-query` — resolving the DNS
      server itself needed the blocked domain, so every query timed out and Software Update spun endlessly
-     (tested on iOS 27.0). **v2** points at this repo's own GitHub Pages address, which answers immediately
-     with an HTTP error, so the check should fail fast instead of spinning. Still experimental: it needs a
-     real-device test, and it will show an error, **not** "iOS is up to date".
+     (tested on iOS 27.0). **v2/v3** points at this repo's own GitHub Pages address, which answers immediately
+     with an HTTP error, so the check fails fast instead of spinning. Tested on iOS 27.0 (2026-12-20):
+     Software Update shows "Unable to check for updates" — it will **not** say "iOS is up to date"
+     (see below for why no DNS profile can). **No restart is needed for the DNS profile**: it applies
+     as soon as it is installed and selected under **Settings → General → VPN & Device Management → DNS**;
+     if a check still spins, toggle Airplane Mode once to clear the cached DNS answer.
    - **Proper NXDOMAIN version (SideInstaller-style):** create a free NextDNS configuration, add the five
      domains above to its denylist, then generate its Apple profile at https://apple.nextdns.io/ — that
      resolver answers blocked domains instantly with a proper DNS block response. We cannot ship that
      profile for you because the NextDNS configuration ID is personal to your account.
    - Install only one method at a time: remove the tvOS profile / old DNS profile first. If iOS asks which
      DNS to use, select **OTA Blocker DNS** in **Settings → General → VPN & Device Management → DNS**.
+
+## Can a DNS profile behave like the tvOS profile? (investigated 2026-12-20)
+
+Short answer: **no.** We checked every DNS trick, and none of them can make Software Update say
+"iOS is up to date":
+
+- **Redirecting `mesu.apple.com` to the tvOS catalog does not work.** DNS only changes which IP a
+  hostname resolves to — it cannot change the URL path or the asset audience. The tvOS profile works
+  because it rewrites the catalog URL itself to `https://mesu.apple.com/assets/tvOS26DeveloperSeed`
+  plus a tvOS audience UUID. A DNS answer pointing `mesu.apple.com` somewhere else still makes iOS
+  request the iOS catalog path, and TLS then requires a certificate valid for `mesu.apple.com`
+  (same for `gdmf.apple.com`, the modern Pallas update service), which only Apple can present.
+  Pointing the name at another Apple server does not help either: the server routes by hostname,
+  so it serves the iOS catalog or an error, never the tvOS one.
+- **NXDOMAIN / `0.0.0.0` / a dead DoH endpoint** (what SideInstaller-style NextDNS denylists and our
+  fast-fail profile do) all produce the same result: the check cannot complete, so iOS shows
+  "Unable to check for updates". That is a *failed* check, not a *successful check with no update*.
+- **"iOS is up to date" requires a valid catalog response** saying no update applies to this device.
+  Only Apple can serve that response for `mesu`/`gdmf` hostnames, and only the Apple-signed tvOS
+  profile can tell iOS to ask a different (tvOS) catalog. That is also why installing it asks for a
+  restart, while a DNS profile applies immediately with no restart.
+
+So the two real choices are: **tvOS signed profile** = "iOS is up to date", one restart at install;
+**our DNS profile** = no restart, updates blocked, but the check shows an error instead.
+
 
 ## Before installing
 
@@ -64,13 +92,19 @@ Open the install page **in Safari on the iPhone** and tap the tvOS profile butto
 https://mr3242-scripter.github.io/OTA-Blocker-Profile/
 ```
 
-Then go to **Settings → Profile Downloaded → Install** within 8 minutes, and restart.
+Then go to **Settings → Profile Downloaded → Install** within 8 minutes.
+
+- **tvOS profile (method 1): restart** when iOS asks — it changes managed system preferences
+  (the update catalog), which is why iOS says the device needs to restart.
+- **DNS profile (method 2): no restart.** Select **OTA Blocker DNS** under
+  **Settings → General → VPN & Device Management → DNS** if asked, then check Software Update.
+  Toggle Airplane Mode once only if the old cached answer makes the first check spin.
 
 ## How to remove the profile
 
 1. **Settings → General → VPN & Device Management**
 2. Select the profile (OTA Blocker or OTA Update Blocker), tap **Remove Profile** and enter your passcode.
-3. Restart. Updates work normally again right away — careful, the iPhone may then offer the latest iOS version.
+3. Restart after removing the tvOS profile; the DNS profile stops applying immediately with no restart. Updates work normally again right away — careful, the iPhone may then offer the latest iOS version.
 
 ## Notes
 
