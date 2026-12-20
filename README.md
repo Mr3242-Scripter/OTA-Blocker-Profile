@@ -26,13 +26,15 @@ There are two methods, and they are not equally reliable:
 
 ## How to install the DNS profile from this repo
 
-1. On the iPhone, open the raw file in Safari:
+> ⚠️ Do **not** use the `raw.githubusercontent.com` link: GitHub serves it as `text/plain`, so Safari just displays the profile as text and tapping it does nothing. Use the install page below instead.
+
+1. On the iPhone, open the install page **in Safari** and tap **Install the DNS profile**:
 
    ```
-   https://raw.githubusercontent.com/Mr3242-Scripter/OTA-Blocker-Profile/main/OTA-Blocker.mobileconfig
+   https://mr3242-scripter.github.io/OTA-Blocker-Profile/
    ```
 
-   If Safari just displays it as text, download it, then open it from the Files app / iCloud Drive.
+   Direct profile link (same site): `https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig`
 2. Allow the profile download when iOS asks.
 3. Go to **Settings → Profile Downloaded → Install**, enter your passcode and confirm. iOS will warn that the profile is not signed — that is expected for this homemade profile.
 4. Restart the iPhone.
