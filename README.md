@@ -12,7 +12,7 @@ A clean, installable way to stop an iPhone from offering or downloading iOS upda
 
 **No computer · No account · Removable at any time**
 
-`Site v6 · Updated 20 December 2026`
+`Site v4 design · Updated 20 December 2026`
 
 </div>
 
@@ -25,6 +25,7 @@ A clean, installable way to stop an iPhone from offering or downloading iOS upda
 | **Software Update result** | **“iOS is up to date”** | **“Unable to check for updates”** |
 | **How it works** | Apple-signed profile points the update catalog to tvOS | Apple update domains are blocked instantly with NextDNS |
 | **Restart** | Yes, once during installation | **No restart** |
+| **Extra app** | Adds Apple’s **Feedback** app (**Évaluation** in French) — normal, ignore it | None |
 | **Signed** | ✅ Signed by Apple | ⚠️ Unsigned — iOS shows “Not Signed” |
 | **Hosted here** | No — linked from betaprofiles.dev | Yes — `OTA-Blocker.mobileconfig` |
 | **Best for** | Most users | Users who do not want to restart |
@@ -60,8 +61,9 @@ Then:
 ### Important
 
 - The current profile expires on **20 May 2027**. After that date, install the next available profile.
-- It does **not** install another iOS version, an app, or Apple TV software.
+- It does **not** install another iOS version or Apple TV software.
 - It only changes which Apple update catalog the iPhone queries.
+- Installing it also adds Apple’s **Feedback** app (**Évaluation** in French). That is normal for this beta profile — you can simply ignore the app.
 - The restart is required because iOS reloads managed system preferences during startup.
 - This Apple-signed profile says **“Do not distribute.”** It is therefore **linked, not hosted or redistributed in this repository**. Nobody else can create or re-sign it.
 
