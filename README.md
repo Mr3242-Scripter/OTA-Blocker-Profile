@@ -12,9 +12,18 @@ There are two methods, and they are not equally reliable:
    - This profile is **signed by Apple**: it cannot be created or re-signed by anyone else, so it is not hosted in this repo. It **expires** (after about a year): once expired, iOS starts checking for updates again and you need to install the next year's profile.
    - After installing and restarting, check **Settings → General → Software Update**: it should say "iOS is up to date" even if a newer version exists.
 
+## Can we copy the tvOS method ourselves? (investigated)
+
+Short answer: **no, not unsigned — and there is no DNS to copy.** The tvOS profile does not use DNS at all. Its payload is `com.apple.defaults.managed`, which writes managed preferences: in the `com.apple.MobileAsset` domain it sets `MobileAssetServerURL-com.apple.MobileAsset.SoftwareUpdate` (and the `UpdateBrain` variant) to a tvOS seed catalog such as `https://mesu.apple.com/assets/tvOS11DeveloperSeed`, plus a `MobileAssetAssetAudience` UUID and seeding defaults. The iPhone then queries the tvOS catalog, finds no compatible iOS update, and honestly reports "iOS is up to date" instead of failing to connect.
+
+The catch is the signature: iOS only honours `com.apple.defaults.managed` from a profile **signed by Apple** (the tvOS profiles are signed with an AppleCare certificate). An unsigned copy of the exact same structure is expected to be ignored — the payload that does all the work simply does not apply. Forging Apple's signature is not possible. That is also why the DNS profile below can never show "iOS is up to date": it only breaks the connection, so Software Update spins / errors instead of completing a check.
+
+For completeness this repo now also contains `OTA-Blocker-tvOS-Copy.mobileconfig`: an unsigned copy of that structure (own identifiers, not claiming to be Apple), installable from the same install page. Expect it to do nothing; if Software Update says "iOS is up to date" with it installed and a newer iOS exists, it worked on your version — otherwise remove it and use method 1. Do not install it together with the DNS profile or a real tvOS profile: test one at a time.
+
 2. **Experimental DNS profile included in this repo: `OTA-Blocker.mobileconfig`**
    An encrypted DNS profile (like the one from SideInstaller) that only covers Apple's update domains (`mesu.apple.com`, `gdmf.apple.com`, `swscan.apple.com`, `appldnld.apple.com`, `xp.apple.com`) and sends them to a DNS-over-HTTPS endpoint that does not answer as a DNS server, so they fail to resolve. The rest of your traffic is untouched.
-   - **Not tested on a real device.** iOS may fall back to normal DNS if the endpoint fails. Do not rely on it alone: verify the result in Software Update, and prefer the tvOS method above.
+   - **Tested on a real iPhone (iOS 27.0):** Software Update keeps spinning / loading and never says "iOS is up to date" — that is the fail-closed behaviour of breaking the connection, not a completed check. It does block the update check, but the tvOS method above is the only one that gives the clean "up to date" screen.
+   - `AllowFailover` is set to `false` (iOS 26+) so iOS should not fall back to normal DNS for those domains when the endpoint fails.
    - It installs no VPN, no certificate and no MDM. It is unsigned (iOS will show "Not Signed", which is normal for a homemade profile).
 
 ## Before installing (both methods)
