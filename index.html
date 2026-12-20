@@ -20,6 +20,8 @@
   <p>Tap the button below <strong>in Safari on your iPhone</strong>. iOS will ask to download the configuration profile.</p>
 
   <a class="btn" href="OTA-Blocker.mobileconfig">Install the DNS profile</a>
+  <a class="btn" style="background:#8e8e93" href="OTA-Blocker-tvOS-Copy.mobileconfig">Install the tvOS-method copy (experimental, likely ignored)</a>
+  <p>The tvOS profile uses no DNS: it is an Apple-signed <code>com.apple.defaults.managed</code> payload pointing the update catalog to tvOS. iOS only honours that payload from Apple-signed profiles, so this unsigned copy will most likely do nothing. Test one profile at a time, never together.</p>
 
   <ol>
     <li>Tap <strong>Allow</strong> when iOS asks to download the profile.</li>
