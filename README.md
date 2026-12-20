@@ -26,8 +26,28 @@ The iPhone then queries the tvOS catalog, finds no compatible iOS update, and ho
 
 The catch is the signature: iOS only honours `com.apple.defaults.managed` from a profile **signed by Apple** (the tvOS profiles are signed with an AppleCare certificate). An unsigned copy of the exact same structure is expected to be ignored — the payload that does all the work simply does not apply. Forging Apple's signature is not possible. A DNS-blocking profile can never show "iOS is up to date" either: it only breaks the connection, so Software Update spins / errors instead of completing a check (tested on iOS 27.0).
 
-For reference only, this repo also contains `OTA-Blocker-tvOS.mobileconfig`: an unsigned copy of that structure (own identifiers, not claiming to be Apple). **Do not try to install it: it is invalid on iOS.** Tested on iOS 27.0 on 2026-12-20, iOS refuses it with an "invalid profile" error, because the `com.apple.defaults.managed` payload is only accepted from a profile signed by Apple. The plist itself is well-formed (valid XML, payload UUIDs present) — no edit to its keys can fix this, and signing it with a non-Apple certificate does not help either. It is kept in the repo purely as documentation of the inspected structure. The only installable profile is the Apple-signed tvOS 26 profile linked above (method 1), installed from the install page in Safari.
+For reference only, this repo also contains `OTA-Blocker-tvOS.mobileconfig`: an unsigned copy of that structure (own identifiers, not claiming to be Apple). **Do not try to install it: it is invalid on iOS.** Tested on iOS 27.0 on 2026-12-20, iOS refuses it with an "invalid profile" error, because the `com.apple.defaults.managed` payload is only accepted from a profile signed by Apple. The plist itself is well-formed (valid XML, payload UUIDs present) — no edit to its keys can fix this, and signing it with a non-Apple certificate does not help either. It is kept in the repo purely as documentation of the inspected structure. The tvOS copy can never install; the installable profiles are the Apple-signed tvOS 26 profile linked above (method 1) and our own DNS profile below (method 2).
 
+
+2. **Our own DNS profile (`OTA-Blocker.mobileconfig`, installable, unsigned).**
+   Like SideInstaller's DNS profile, this uses the `com.apple.dnsSettings.managed` payload, which iOS accepts
+   unsigned (with a "Not Signed" warning). SideInstaller points it at a NextDNS resolver whose denylist is
+   configured server-side; we have no such resolver, so this profile instead restricts encrypted DNS to only
+   the Apple update domains (`mesu`, `gdmf`, `swscan`, `appldnld`, `xp.apple.com` via `SupplementalMatchDomains`)
+   and sends those queries to a fast-failing endpoint, so they cannot resolve. All other DNS stays normal.
+   - Install page (open **in Safari**): https://mr3242-scripter.github.io/OTA-Blocker-Profile/
+   - Direct profile link: https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig
+   - **v1 looped forever** because its endpoint was `https://mesu.apple.com/dns-query` — resolving the DNS
+     server itself needed the blocked domain, so every query timed out and Software Update spun endlessly
+     (tested on iOS 27.0). **v2** points at this repo's own GitHub Pages address, which answers immediately
+     with an HTTP error, so the check should fail fast instead of spinning. Still experimental: it needs a
+     real-device test, and it will show an error, **not** "iOS is up to date".
+   - **Proper NXDOMAIN version (SideInstaller-style):** create a free NextDNS configuration, add the five
+     domains above to its denylist, then generate its Apple profile at https://apple.nextdns.io/ — that
+     resolver answers blocked domains instantly with a proper DNS block response. We cannot ship that
+     profile for you because the NextDNS configuration ID is personal to your account.
+   - Install only one method at a time: remove the tvOS profile / old DNS profile first. If iOS asks which
+     DNS to use, select **OTA Blocker DNS** in **Settings → General → VPN & Device Management → DNS**.
 
 ## Before installing
 
@@ -38,7 +58,7 @@ For reference only, this repo also contains `OTA-Blocker-tvOS.mobileconfig`: an 
 
 ## How to install
 
-Open the install page **in Safari on the iPhone** and tap the tvOS profile button:
+Open the install page **in Safari on the iPhone** and tap the tvOS profile button (method 1) or the green DNS profile button (method 2):
 
 ```
 https://mr3242-scripter.github.io/OTA-Blocker-Profile/
@@ -55,4 +75,4 @@ Then go to **Settings → Profile Downloaded → Install** within 8 minutes, and
 ## Notes
 
 - Staying on an old iOS version means no security fixes. That is a deliberate choice, for example while waiting for a jailbreak (iOS 27.0–27.2.1 for the Terminus exploit / Slopamine A12/A13 demo). Do not update to iOS 27.3 if you are targeting that range.
-- No secret, no account and no third-party server in this repo's profile.
+- No secret and no account in this repo's DNS profile; its fast-fail endpoint is this repo's own GitHub Pages site, which only returns an HTTP error and receives no usable DNS data.
