@@ -38,7 +38,7 @@
   <p>The tvOS profile uses no DNS: it is an Apple-signed <code>com.apple.defaults.managed</code> payload pointing the update catalog to tvOS. iOS only honours that payload from Apple-signed profiles, so this unsigned copy will most likely do nothing. Test one profile at a time, never together.</p>
 
   <ol>
-    <li>Tap <strong>Allow</strong> when iOS asks to download the profile.</li>
+    <li>Tap <strong>Allow</strong> when iOS asks to download the profile. If Safari saves it as a file instead, open it from Safari Downloads / the Files app and tap the <code>.mobileconfig</code> file.</li>
     <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm. &ldquo;Not Signed&rdquo; is expected for the homemade profiles. Only one downloaded profile can wait at a time, and it is deleted after 8 minutes if not installed.</li>
     <li>Restart your iPhone.</li>
     <li>Check <strong>Settings &rarr; General &rarr; Software Update</strong>.</li>
