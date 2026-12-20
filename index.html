@@ -42,12 +42,12 @@
   <ol>
     <li>Tap <strong>Allow</strong> when iOS asks to download the profile.</li>
     <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm.</li>
-    <li>Restart your iPhone.</li>
-    <li>Check <strong>Settings &rarr; General &rarr; Software Update</strong>.</li>
+    <li><strong>tvOS profile:</strong> restart when iOS asks. <strong>DNS profile: no restart</strong> &mdash; it applies immediately; select <strong>OTA Blocker DNS</strong> under <strong>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; DNS</strong> if asked, and toggle Airplane Mode once only if the first check spins on a cached answer.</li>
+    <li>Check <strong>Settings &rarr; General &rarr; Software Update</strong>. tvOS profile: &ldquo;iOS is up to date&rdquo;. DNS profile: &ldquo;Unable to check for updates&rdquo; &mdash; no DNS profile can show the up-to-date message, because DNS cannot change the update catalog, only break its connection.</li>
   </ol>
 
   <p>Before installing: turn off automatic updates, delete any already-downloaded iOS update, and set Beta Updates to Off.
-  To remove: <strong>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; Remove Profile</strong>, then restart.</p>
+  To remove: <strong>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; Remove Profile</strong> (restart only after removing the tvOS profile; the DNS profile stops immediately).</p>
 
   <div class="warn">
     <strong>&ldquo;Invalid profile&rdquo;?</strong> That is the unsigned copy file from the GitHub repo
