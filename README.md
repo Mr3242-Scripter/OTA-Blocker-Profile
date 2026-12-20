@@ -35,6 +35,8 @@ There are two methods, and they are not equally reliable:
    ```
 
    Direct profile link (same site): `https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig`
+
+   Fallback download (release asset, then open it from the Files app): `https://github.com/Mr3242-Scripter/OTA-Blocker-Profile/releases/download/v1.0/OTA-Blocker.mobileconfig`
 2. Allow the profile download when iOS asks.
 3. Go to **Settings → Profile Downloaded → Install**, enter your passcode and confirm. iOS will warn that the profile is not signed — that is expected for this homemade profile.
 4. Restart the iPhone.
