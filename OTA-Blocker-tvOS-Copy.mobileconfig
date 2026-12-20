@@ -20,7 +20,7 @@
 					<key>DefaultsData</key>
 					<dict>
 						<key>SeedProgram</key>
-						<string>DeveloperSeed</string>
+						<string>AppleSeed</string>
 					</dict>
 					<key>DefaultsDomainName</key>
 					<string>com.apple.seeding</string>
@@ -29,22 +29,35 @@
 					<key>DefaultsData</key>
 					<dict>
 						<key>MobileAssetAssetAudience</key>
-						<string>ebd90ea1-6216-4a7c-920e-666faccb2d50</string>
+						<string>0fded8f8-415e-4dd2-8924-02fd0fcd4f74</string>
 						<key>MobileAssetSUAllowOSVersionChange</key>
 						<true/>
 						<key>MobileAssetSUAllowSameVersionFullReplacement</key>
 						<true/>
 						<key>MobileAssetServerURL-com.apple.MobileAsset.MobileSoftwareUpdate.UpdateBrain</key>
-						<string>https://mesu.apple.com/assets/tvOS11DeveloperSeed</string>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.RecoveryOSUpdate</key>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.RecoveryOSUpdateBrain</key>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
 						<key>MobileAssetServerURL-com.apple.MobileAsset.SoftwareUpdate</key>
-						<string>https://mesu.apple.com/assets/tvOS11DeveloperSeed</string>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
 					</dict>
 					<key>DefaultsDomainName</key>
 					<string>com.apple.MobileAsset</string>
 				</dict>
+				<dict>
+					<key>DefaultsData</key>
+					<dict>
+						<key>SBIconVisibility</key>
+						<true/>
+					</dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.appleseed.FeedbackAssistant</string>
+				</dict>
 			</array>
 			<key>PayloadDescription</key>
-			<string>Experimental unsigned copy of the tvOS beta profile method: points the MobileAsset software-update catalog to the tvOS seed catalog. iOS normally only honours com.apple.defaults.managed from Apple-signed profiles, so this will most likely be ignored.</string>
+			<string>Experimental unsigned copy of the inspected tvOS 26 profile structure: points all four MobileAsset software-update catalogs to https://mesu.apple.com/assets/tvOS26DeveloperSeed. iOS normally only honours com.apple.defaults.managed from Apple-signed profiles, so this will most likely be ignored.</string>
 			<key>PayloadDisplayName</key>
 			<string>OTA Blocker (tvOS method copy)</string>
 			<key>PayloadIdentifier</key>
