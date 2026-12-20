@@ -2,63 +2,472 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install OTA Blocker Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="OTA Blocker Profile — stop your iPhone from offering iOS updates. Apple-signed tvOS profile method and an installable DNS profile.">
+<meta property="og:title" content="OTA Blocker Profile">
+<meta property="og:description" content="Block iOS OTA updates: tvOS signed profile (“iOS is up to date”) or DNS profile (no restart).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mr3242-scripter.github.io/OTA-Blocker-Profile/">
+<title>OTA Blocker Profile — Block iOS Updates</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23007aff'/%3E%3Cstop offset='1' stop-color='%235e5ce6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M50 18l24 9v18c0 17-10 30-24 37C36 75 26 62 26 45V27z' fill='none' stroke='white' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M38 50l9 9 16-18' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-  body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:24px;line-height:1.5;color:#111;background:#fff}
-  main{max-width:560px;margin:0 auto}
-  h1{font-size:28px}
-  .btn{display:block;text-align:center;background:#007aff;color:#fff;text-decoration:none;font-size:20px;font-weight:600;padding:18px;border-radius:14px;margin:24px 0}
-  .warn{background:#fff4e5;border:1px solid #f0c36d;border-radius:12px;padding:14px;margin:18px 0}
-  ol{padding-left:22px}
-  code{word-break:break-all}
-  @media (prefers-color-scheme:dark){body{background:#000;color:#fff}.warn{background:#2a210f}}
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface-2:#fbfbfd;
+    --text:#1d1d1f; --muted:#6e6e73; --faint:#86868b;
+    --border:rgba(0,0,0,.09); --border-strong:rgba(0,0,0,.16);
+    --blue:#0071e3; --blue-hover:#0077ed; --green:#248a3d; --green-bg:#e8f7ec;
+    --amber:#b25000; --amber-bg:#fff4e5; --amber-border:#f0c36d;
+    --shadow:0 4px 24px rgba(0,0,0,.06),0 1px 4px rgba(0,0,0,.05);
+    --shadow-lg:0 16px 48px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.06);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#000000; --surface:#161617; --surface-2:#1d1d1f;
+      --text:#f5f5f7; --muted:#a1a1a6; --faint:#86868b;
+      --border:rgba(255,255,255,.12); --border-strong:rgba(255,255,255,.22);
+      --blue:#2997ff; --blue-hover:#3aa0ff; --green:#30d158; --green-bg:#0d2b16;
+      --amber:#ffb340; --amber-bg:#2a210f; --amber-border:#6b5316;
+      --shadow:0 4px 24px rgba(0,0,0,.5);
+      --shadow-lg:0 16px 48px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    background:color-mix(in srgb,var(--bg) 72%,transparent);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:12px;height:56px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .brand svg{width:30px;height:30px;flex:none}
+  .topbar nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+  .topbar nav a{color:var(--muted)}
+  .topbar nav a:hover{color:var(--text);text-decoration:none}
+  @media(max-width:560px){.topbar nav a:not(:last-child){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:72px 0 40px}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;
+    color:var(--green);background:var(--green-bg);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);
+    padding:5px 13px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .hero h1{
+    font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(92deg,#0071e3,#5e5ce6 55%,#bf5af2);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:clamp(17px,2.6vw,21px);color:var(--muted);max-width:640px;margin:0 auto}
+  .hero .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .pill{
+    font-size:13px;color:var(--muted);background:var(--surface);
+    border:1px solid var(--border);border-radius:999px;padding:6px 13px;
+  }
+  .pill strong{color:var(--text);font-weight:600}
+
+  /* ---------- alert ---------- */
+  .alert{
+    display:flex;gap:14px;background:var(--amber-bg);border:1px solid var(--amber-border);
+    border-radius:var(--radius);padding:18px 20px;margin:28px 0 8px;font-size:15px;
+  }
+  .alert svg{width:24px;height:24px;flex:none;color:var(--amber);margin-top:1px}
+  .alert strong{color:var(--amber)}
+  .alert .copyrow{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .alert code{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;word-break:break-all;
+    background:color-mix(in srgb,var(--surface) 65%,transparent);
+    border:1px solid var(--border);border-radius:8px;padding:7px 10px;
+  }
+  .copybtn{
+    font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    color:var(--text);background:var(--surface);border:1px solid var(--border-strong);
+    border-radius:8px;padding:7px 14px;transition:background .15s;
+  }
+  .copybtn:hover{background:var(--surface-2)}
+  .copybtn:active{transform:scale(.98)}
+
+  /* ---------- method cards ---------- */
+  .methods{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:36px 0 8px}
+  @media(max-width:760px){.methods{grid-template-columns:1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:24px;
+    padding:30px 28px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;
+  }
+  .card.recommended{border-color:color-mix(in srgb,var(--blue) 45%,transparent);box-shadow:var(--shadow-lg)}
+  .card .tag{
+    position:absolute;top:-13px;left:24px;font-size:12px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;color:#fff;background:var(--blue);border-radius:999px;padding:4px 12px;
+  }
+  .card .icon{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;color:#fff;
+  }
+  .card .icon svg{width:28px;height:28px}
+  .icon.blue{background:linear-gradient(135deg,#0071e3,#5e5ce6)}
+  .icon.green{background:linear-gradient(135deg,#34c759,#248a3d)}
+  .card h2{font-size:24px;letter-spacing:-.01em;margin:0 0 6px}
+  .card .sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .spec{list-style:none;margin:0 0 24px;padding:0;font-size:14.5px}
+  .spec li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--border);align-items:flex-start}
+  .spec li:first-child{border-top:none}
+  .spec svg{width:18px;height:18px;flex:none;margin-top:2px}
+  .spec .ok{color:var(--green)}
+  .spec .no{color:#d70015}
+  @media (prefers-color-scheme:dark){.spec .no{color:#ff6961}}
+  .spec .info{color:var(--faint)}
+  .spec b{font-weight:600}
+  .btn{
+    margin-top:auto;display:flex;align-items:center;justify-content:center;gap:9px;
+    font-size:17px;font-weight:600;color:#fff;text-align:center;
+    padding:16px 20px;border-radius:14px;transition:background .15s,transform .1s;
+  }
+  .btn:hover{text-decoration:none}
+  .btn:active{transform:scale(.985)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn.primary{background:var(--blue)}
+  .btn.primary:hover{background:var(--blue-hover)}
+  .btn.secondary{background:#248a3d}
+  .btn.secondary:hover{background:#2aa147}
+  .card .alt{margin-top:14px;text-align:center;font-size:14px;color:var(--muted)}
+  .card .fine{margin-top:16px;font-size:13px;color:var(--faint);line-height:1.5}
+
+  /* ---------- sections ---------- */
+  section{padding:44px 0 4px}
+  section h2{font-size:30px;letter-spacing:-.015em;margin:0 0 8px}
+  section .section-sub{color:var(--muted);font-size:16px;margin:0 0 26px;max-width:680px}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:28px}
+  @media(max-width:560px){.panel{padding:22px 20px}.card{padding:26px 22px}}
+
+  .steps{list-style:none;counter-reset:step;margin:0;padding:0}
+  .steps li{counter-increment:step;display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--border)}
+  .steps li:first-child{border-top:none;padding-top:2px}
+  .steps li:last-child{padding-bottom:2px}
+  .steps .num{
+    flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:1px;
+  }
+  .steps h3{margin:4px 0 4px;font-size:17px}
+  .steps p{margin:0;color:var(--muted);font-size:15px}
+  .steps .path{color:var(--text);font-weight:600;white-space:nowrap}
+  @media(max-width:560px){.steps .path{white-space:normal}}
+
+  .checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;font-size:15px}
+  @media(max-width:680px){.checklist{grid-template-columns:1fr}}
+  .checklist li{display:flex;gap:11px;align-items:flex-start}
+  .checklist svg{width:20px;height:20px;flex:none;color:var(--green);margin-top:1px}
+  .checklist span{color:var(--muted)}
+  .checklist b{color:var(--text);font-weight:600}
+
+  /* ---------- FAQ ---------- */
+  details{border-top:1px solid var(--border)}
+  details:first-of-type{border-top:none}
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:18px 2px;font-size:16.5px;font-weight:600;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .chev{flex:none;width:20px;height:20px;color:var(--faint);transition:transform .2s}
+  details[open] summary .chev{transform:rotate(180deg)}
+  details .answer{padding:0 2px 20px;color:var(--muted);font-size:15px;max-width:760px}
+  details .answer p{margin:0 0 10px}
+  details .answer p:last-child{margin-bottom:0}
+  details code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;word-break:break-all}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:64px;border-top:1px solid var(--border);padding:32px 0 48px;color:var(--faint);font-size:13.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+  footer p{margin:0;max-width:560px}
 </style>
 </head>
 <body>
-<main>
-  <h1>OTA Blocker Profile</h1>
 
-  <div class="warn">
-    <strong>Open this page in Safari first.</strong> Profile installation does not work inside WhatsApp, Discord, TikTok or other in-app browsers.
-    If you opened this link from an app, copy this address and paste it into Safari:<br>
-    <code>https://mr3242-scripter.github.io/OTA-Blocker-Profile/</code>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="OTA Blocker Profile home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#007aff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#bg1)"/><path d="M50 18l24 9v18c0 17-10 30-24 37C36 75 26 62 26 45V27z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M38 50l9 9 16-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      OTA Blocker
+    </a>
+    <nav>
+      <a href="#methods">Methods</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Mr3242-Scripter/OTA-Blocker-Profile">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="badge"><span class="dot"></span>Works on iOS 27.0 – 27.2.1</span>
+    <h1>Stay on your iOS.<br><span class="grad">Block the update.</span></h1>
+    <p class="lead">A configuration profile that stops your iPhone from offering or downloading iOS updates — for example to stay on iOS&nbsp;27.0 while waiting for a jailbreak.</p>
+    <div class="meta">
+      <span class="pill"><strong>No</strong> account</span>
+      <span class="pill"><strong>No</strong> computer needed</span>
+      <span class="pill">Installs in <strong>under a minute</strong></span>
+      <span class="pill">Removable <strong>any time</strong></span>
+    </div>
   </div>
 
-  <p>Tap the button below. iOS will ask to download the Apple-signed tvOS 26 profile, then install it from Settings within 8 minutes.</p>
-
-  <a class="btn" href="https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig">Install the tvOS 26 profile</a>
-
-  <p>That profile is Apple-signed and marked &ldquo;Do not distribute&rdquo;, so it is linked directly from betaprofiles.dev, not hosted in this repository. It makes Software Update say &ldquo;iOS is up to date&rdquo;.</p>
-
-  <h2>Or install our own DNS profile</h2>
-  <p>This one is made by us, unsigned but installable (iOS will warn &ldquo;Not Signed&rdquo; &mdash; that is normal).
-  It only routes Apple update domains to a fast-failing DNS endpoint, so the update check errors out instead of
-  offering an update. It will <strong>not</strong> say &ldquo;iOS is up to date&rdquo;. Remove any old OTA/DNS profile first,
-  and install only one method at a time.</p>
-
-  <a class="btn" style="background:#34c759" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig">Install the OTA Blocker DNS profile</a>
-
-  <ol>
-    <li>Tap <strong>Allow</strong> when iOS asks to download the profile.</li>
-    <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm.</li>
-    <li><strong>tvOS profile:</strong> restart when iOS asks. <strong>DNS profile: no restart</strong> &mdash; it applies immediately; select <strong>OTA Blocker DNS</strong> under <strong>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; DNS</strong> if asked, and toggle Airplane Mode once only if the first check spins on a cached answer.</li>
-    <li>Check <strong>Settings &rarr; General &rarr; Software Update</strong>. tvOS profile: &ldquo;iOS is up to date&rdquo;. DNS profile: &ldquo;Unable to check for updates&rdquo; &mdash; no DNS profile can show the up-to-date message, because DNS cannot change the update catalog, only break its connection.</li>
-  </ol>
-
-  <p>Before installing: turn off automatic updates, delete any already-downloaded iOS update, and set Beta Updates to Off.
-  To remove: <strong>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; Remove Profile</strong> (restart only after removing the tvOS profile; the DNS profile stops immediately).</p>
-
-  <div class="warn">
-    <strong>&ldquo;Invalid profile&rdquo;?</strong> That is the unsigned copy file from the GitHub repo
-    (<code>OTA-Blocker-tvOS.mobileconfig</code>) &mdash; iOS only accepts this kind of payload from a profile
-    signed by Apple, so the copy can never install. Delete that downloaded profile in
-    <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong>, then come back to this page
-    <strong>in Safari</strong>, tap the button above, and install the downloaded
-    <strong>tvOS 26 Beta Software Profile</strong> within 8 minutes.
+  <div class="alert" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <div>
+      <strong>Open this page in Safari first.</strong>
+      iOS cannot install profiles from WhatsApp, Discord, TikTok or other in-app browsers.
+      If you opened this link inside an app, copy the address and paste it into Safari:
+      <div class="copyrow">
+        <code id="page-url">https://mr3242-scripter.github.io/OTA-Blocker-Profile/</code>
+        <button class="copybtn" type="button" data-copy="https://mr3242-scripter.github.io/OTA-Blocker-Profile/">Copy</button>
+      </div>
+    </div>
   </div>
 
-  <p><a href="https://github.com/Mr3242-Scripter/OTA-Blocker-Profile">Source code on GitHub</a></p>
+  <div class="methods" id="methods">
+
+    <article class="card recommended">
+      <span class="tag">Recommended</span>
+      <div class="icon blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+      </div>
+      <h2>tvOS Profile</h2>
+      <p class="sub">The proven method used by the jailbreak community for years.</p>
+      <ul class="spec">
+        <li>
+          <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Software Update says <b>“iOS is up to date”</b></span>
+        </li>
+        <li>
+          <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Signed by Apple</b> — points the update catalog to tvOS, so no iOS update is ever found</span>
+        </li>
+        <li>
+          <svg class="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>One <b>restart</b> at install (it changes managed system preferences)</span>
+        </li>
+        <li>
+          <svg class="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>Expires <b>20 May 2027</b> — install the next profile after that</span>
+        </li>
+      </ul>
+      <a class="btn primary" href="https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Install the tvOS 26 profile
+      </a>
+      <p class="alt">Button not working? <a href="https://betaprofiles.dev/install/block-ota/">Use the betaprofiles.dev install page</a></p>
+      <p class="fine">This profile is Apple-signed and marked “Do not distribute”, so it is linked directly from betaprofiles.dev — it is not hosted or redistributed in this repository, and nobody else can create or re-sign it.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h2>DNS Profile</h2>
+      <p class="sub">Our own profile, hosted in this repository. No restart.</p>
+      <ul class="spec">
+        <li>
+          <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>No restart</b> — applies immediately after install</span>
+        </li>
+        <li>
+          <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Only Apple <b>update domains</b> are blocked — all other DNS stays normal</span>
+        </li>
+        <li>
+          <svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <span>Shows <b>“Unable to check for updates”</b> — no DNS profile can show the up-to-date message</span>
+        </li>
+        <li>
+          <svg class="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Unsigned — iOS shows a <b>“Not Signed”</b> warning, which is normal</span>
+        </li>
+      </ul>
+      <a class="btn secondary" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Install the DNS profile
+      </a>
+      <p class="alt">Direct file: <a href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig">OTA-Blocker.mobileconfig</a></p>
+      <p class="fine">Install only one method at a time — remove any old OTA or DNS profile first. Tested on iOS 27.0: the update check fails fast instead of spinning.</p>
+    </article>
+
+  </div>
+
+  <section id="before">
+    <h2>Before you install</h2>
+    <p class="section-sub">Four quick checks so an already-downloaded update cannot slip through.</p>
+    <div class="panel">
+      <ul class="checklist">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Automatic Updates off</b> — Settings → General → Software Update → Automatic Updates: turn off download and install.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Delete any pending update</b> — Settings → General → iPhone Storage, select the iOS update and delete it.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Beta Updates off</b> — Software Update → Beta Updates → Off, if you are enrolled in betas.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Remove old profiles</b> — Settings → General → VPN &amp; Device Management. One method at a time.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>How to install</h2>
+    <p class="section-sub">The same flow for both methods — only the restart differs.</p>
+    <div class="panel">
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <div>
+            <h3>Tap a button above, in Safari</h3>
+            <p>iOS asks to download a configuration profile. Tap <b>Allow</b>. If Safari saves it as a file instead, open it from Downloads / Files.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div>
+            <h3>Install it within 8 minutes</h3>
+            <p>Open <span class="path">Settings → Profile Downloaded → Install</span>, enter your passcode and confirm. Downloaded profiles disappear after 8 minutes — just tap the button again if that happens.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div>
+            <h3>Restart — tvOS profile only</h3>
+            <p>The tvOS profile changes the update catalog, so iOS asks for a restart. The <b>DNS profile needs no restart</b>: it applies immediately. If asked, select <b>OTA Blocker DNS</b> under <span class="path">Settings → General → VPN &amp; Device Management → DNS</span>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <div>
+            <h3>Verify</h3>
+            <p>Open <span class="path">Settings → General → Software Update</span>. tvOS profile: <b>“iOS is up to date”</b>. DNS profile: <b>“Unable to check for updates”</b> — blocked, as expected. If the first DNS check spins, toggle Airplane Mode once to clear the cached answer.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <p class="section-sub">The things everyone asks about these two profiles.</p>
+    <div class="panel">
+      <details>
+        <summary>Why can’t the DNS profile say “iOS is up to date”?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">
+          <p>“iOS is up to date” is the result of a <b>successful</b> check: Apple’s catalog answered and said no update applies to your device. DNS can only change where a hostname points — it cannot change the catalog URL, and TLS requires a certificate for Apple’s update hostnames that only Apple can present.</p>
+          <p>So a DNS profile can only <b>break</b> the check (“Unable to check for updates”), never complete it. The tvOS profile works differently: signed by Apple, it rewrites the catalog address itself to the tvOS catalog, which honestly contains no iPhone update.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does the tvOS profile install anything else on my iPhone?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">
+          <p>No. It installs no app and no other iOS version. It only changes which update catalog your iPhone asks — the Apple TV (tvOS) one instead of the iPhone one. That is also why iOS asks for a restart: managed system preferences are reloaded at startup.</p>
+        </div>
+      </details>
+      <details>
+        <summary>iOS says “Invalid profile”. What happened?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">
+          <p>That is the unsigned copy file from the GitHub repo (<code>OTA-Blocker-tvOS.mobileconfig</code>). iOS only accepts that kind of payload from a profile signed by Apple, so the copy can never install — it is kept in the repo purely as documentation.</p>
+          <p>Delete that downloaded profile in <b>Settings → General → VPN &amp; Device Management</b>, come back to this page <b>in Safari</b>, and use one of the two buttons above.</p>
+        </div>
+      </details>
+      <details>
+        <summary>The buttons do nothing when I tap them.
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">
+          <p>You are almost certainly inside an in-app browser (WhatsApp, Discord, TikTok…). iOS only installs profiles from Safari. Copy this page’s address from the orange box at the top, paste it into Safari, and tap the button there.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I remove the profile and update again?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">
+          <p>Go to <b>Settings → General → VPN &amp; Device Management</b>, select the profile, tap <b>Remove Profile</b> and enter your passcode. Restart after removing the tvOS profile; the DNS profile stops immediately.</p>
+          <p>Updates then work normally again — careful, your iPhone may immediately offer the latest iOS version.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is staying on an old iOS safe?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">
+          <p>It is a deliberate trade-off: no security fixes while you stay. People do it to keep a jailbreakable version — for example iOS 27.0–27.2.1 for the Terminus exploit. If that is your goal, do not update to iOS 27.3.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>OTA Blocker Profile — open source. The tvOS profile belongs to Apple and is only linked, never hosted here. Not affiliated with Apple Inc.</p>
+    <nav>
+      <a href="https://github.com/Mr3242-Scripter/OTA-Blocker-Profile">GitHub repository</a>
+      <a href="https://betaprofiles.dev/install/block-ota/">betaprofiles.dev</a>
+      <a href="#methods">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      function done() {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* leave text visible to copy manually */ }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+</script>
 </body>
 </html>
