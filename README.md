@@ -14,7 +14,14 @@ There are two methods, and they are not equally reliable:
 
 ## Can we copy the tvOS method ourselves? (investigated)
 
-Short answer: **no, not unsigned — and there is no DNS to copy.** The tvOS profile does not use DNS at all. Its payload is `com.apple.defaults.managed`, which writes managed preferences: in the `com.apple.MobileAsset` domain it sets `MobileAssetServerURL-com.apple.MobileAsset.SoftwareUpdate` (and the `UpdateBrain` variant) to a tvOS seed catalog such as `https://mesu.apple.com/assets/tvOS11DeveloperSeed`, plus a `MobileAssetAssetAudience` UUID and seeding defaults. The iPhone then queries the tvOS catalog, finds no compatible iOS update, and honestly reports "iOS is up to date" instead of failing to connect.
+Short answer: **no, not unsigned — and there is no DNS to copy.** The tvOS profile does not use DNS at all. We inspected the current file directly (`noota-26.mobileconfig` from betaprofiles.dev): it is a CMS-signed profile, "tvOS 26 Beta Software Profile", identifier `com.apple.tvos.developersoftware`, organization Apple Inc., reboot suggested, `RemovalDate` 2027-05-20. Its only payload is `com.apple.defaults.managed`, which writes managed preferences:
+
+- `.GlobalPreferences`: `SeedGroup = PublicBeta`
+- `com.apple.seeding`: `SeedProgram = AppleSeed`
+- `com.apple.appleseed.FeedbackAssistant`: `SBIconVisibility`
+- `com.apple.MobileAsset`: `MobileAssetAssetAudience = 0fded8f8-415e-4dd2-8924-02fd0fcd4f74`, `MobileAssetSUAllowOSVersionChange`, `MobileAssetSUAllowSameVersionFullReplacement`, and four catalog URLs — `MobileAssetServerURL-…SoftwareUpdate`, `…MobileSoftwareUpdate.UpdateBrain`, `…RecoveryOSUpdate`, `…RecoveryOSUpdateBrain` — all set to `https://mesu.apple.com/assets/tvOS26DeveloperSeed`.
+
+The iPhone then queries the tvOS catalog, finds no compatible iOS update, and honestly reports "iOS is up to date" instead of failing to connect. The signing certificate in the file is the **AppleCare Profile Signing Certificate** (Apple Inc., Configuration Profiles), chained to Apple Application Integration 2 CA / Apple Root CA.
 
 The catch is the signature: iOS only honours `com.apple.defaults.managed` from a profile **signed by Apple** (the tvOS profiles are signed with an AppleCare certificate). An unsigned copy of the exact same structure is expected to be ignored — the payload that does all the work simply does not apply. Forging Apple's signature is not possible. That is also why the DNS profile below can never show "iOS is up to date": it only breaks the connection, so Software Update spins / errors instead of completing a check.
 
