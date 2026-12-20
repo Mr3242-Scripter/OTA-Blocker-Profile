@@ -32,7 +32,7 @@
 				</dict>
 			</array>
 			<key>PayloadDescription</key>
-			<string>Routes only Apple software-update domains to NextDNS (config 257b93) over DNS-over-HTTPS. Its denylist answers 0.0.0.0 / :: instantly (NXDOMAIN-style block), so the update check fails immediately instead of spinning. No restart. All other DNS stays normal.</string>
+			<string>Routes only Apple software-update domains to NextDNS over DNS-over-HTTPS, where they are blocked instantly, so the update check fails immediately instead of spinning. No restart. All other DNS stays normal.</string>
 			<key>PayloadDisplayName</key>
 			<string>OTA Blocker DNS</string>
 			<key>PayloadIdentifier</key>
@@ -40,13 +40,13 @@
 			<key>PayloadType</key>
 			<string>com.apple.dnsSettings.managed</string>
 			<key>PayloadUUID</key>
-			<string>C9B7325B-04D5-4253-B1EF-5CD41197C958</string>
+			<string>519A1EED-E9AF-4CBB-8C20-F83CFD4B6D57</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>Blocks iOS over-the-air software update checks via NextDNS + instant NXDOMAIN-style blocking (v4, config 257b93, no restart needed). Apple update domains resolve to 0.0.0.0 / :: immediately, so Software Update errors out fast. It will NOT say iOS is up to date - only the Apple-signed tvOS profile can do that. Remove the profile to restore updates.</string>
+	<string>Blocks iOS over-the-air software update checks with NextDNS instant blocking (v5, no restart needed). Apple update domains are blocked immediately, so Software Update errors out fast. It will NOT say iOS is up to date - only the Apple-signed tvOS profile can do that. Remove the profile to restore updates.</string>
 	<key>PayloadDisplayName</key>
 	<string>OTA Blocker DNS</string>
 	<key>PayloadIdentifier</key>
@@ -58,7 +58,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>99DBC294-420F-486D-93F9-6E2189906D2F</string>
+	<string>6CFA7FF3-FD3F-41B2-B337-6EE577465419</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
