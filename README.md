@@ -31,24 +31,24 @@ For reference only, this repo also contains `OTA-Blocker-tvOS.mobileconfig`: an 
 
 2. **Our own DNS profile (`OTA-Blocker.mobileconfig`, installable, unsigned).**
    Like SideInstaller's DNS profile, this uses the `com.apple.dnsSettings.managed` payload, which iOS accepts
-   unsigned (with a "Not Signed" warning). SideInstaller points it at a NextDNS resolver whose denylist is
-   configured server-side; we have no such resolver, so this profile instead restricts encrypted DNS to only
-   the Apple update domains (`mesu`, `gdmf`, `swscan`, `appldnld`, `xp.apple.com` via `SupplementalMatchDomains`)
-   and sends those queries to a fast-failing endpoint, so they cannot resolve. All other DNS stays normal.
+   unsigned (with a "Not Signed" warning). It restricts encrypted DNS to only the five Apple update domains
+   (`mesu.apple.com`, `gdmf.apple.com`, `swscan.apple.com`, `appldnld.apple.com`, `xp.apple.com` via
+   `SupplementalMatchDomains`) and sends those queries to NextDNS (`https://dns.nextdns.io/257b93`), whose
+   denylist answers `0.0.0.0` / `::` instantly — an NXDOMAIN-style block. All other DNS stays normal.
    - Install page (open **in Safari**): https://mr3242-scripter.github.io/OTA-Blocker-Profile/
    - Direct profile link: https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig
-   - **v1 looped forever** because its endpoint was `https://mesu.apple.com/dns-query` — resolving the DNS
-     server itself needed the blocked domain, so every query timed out and Software Update spun endlessly
-     (tested on iOS 27.0). **v2/v3** points at this repo's own GitHub Pages address, which answers immediately
-     with an HTTP error, so the check fails fast instead of spinning. Tested on iOS 27.0 (2026-12-20):
-     Software Update shows "Unable to check for updates" — it will **not** say "iOS is up to date"
+   - **v4 = NextDNS + NXDOMAIN-style instant block.** Earlier versions looped or timed out (v1 dead
+     endpoint, v2/v3 GitHub Pages HTTP error). v4 verified 2026-12-20: all five domains return the
+     blocked `0.0.0.0` / `::` answer from NextDNS immediately. Software Update shows
+     "Unable to check for updates" — it will **not** say "iOS is up to date"
      (see below for why no DNS profile can). **No restart is needed for the DNS profile**: it applies
      as soon as it is installed and selected under **Settings → General → VPN & Device Management → DNS**;
      if a check still spins, toggle Airplane Mode once to clear the cached DNS answer.
-   - **Proper NXDOMAIN version (SideInstaller-style):** create a free NextDNS configuration, add the five
-     domains above to its denylist, then generate its Apple profile at https://apple.nextdns.io/ — that
-     resolver answers blocked domains instantly with a proper DNS block response. We cannot ship that
-     profile for you because the NextDNS configuration ID is personal to your account.
+   - **NextDNS + NXDOMAIN:** this is already the shipped profile (v4). The NextDNS config ID
+     `257b93` is public in this repo at the owner's request; anyone installing it uses that
+     config's denylist for the five Apple update domains only. To use your own NextDNS config
+     instead, change `ServerURL` in `OTA-Blocker.mobileconfig` to `https://dns.nextdns.io/<your-id>`
+     after adding the five domains to your denylist.
    - Install only one method at a time: remove the tvOS profile / old DNS profile first. If iOS asks which
      DNS to use, select **OTA Blocker DNS** in **Settings → General → VPN & Device Management → DNS**.
 
@@ -109,4 +109,4 @@ Then go to **Settings → Profile Downloaded → Install** within 8 minutes.
 ## Notes
 
 - Staying on an old iOS version means no security fixes. That is a deliberate choice, for example while waiting for a jailbreak (iOS 27.0–27.2.1 for the Terminus exploit / Slopamine A12/A13 demo). Do not update to iOS 27.3 if you are targeting that range.
-- No secret and no account in this repo's DNS profile; its fast-fail endpoint is this repo's own GitHub Pages site, which only returns an HTTP error and receives no usable DNS data.
+- The DNS profile uses the owner's public NextDNS config `257b93` (published at his request). Only the five Apple update domains are sent to NextDNS; all other DNS stays on your normal resolver. No password or account credential is in the profile.
