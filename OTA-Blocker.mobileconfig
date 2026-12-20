@@ -40,13 +40,13 @@
 			<key>PayloadType</key>
 			<string>com.apple.dnsSettings.managed</string>
 			<key>PayloadUUID</key>
-			<string>519A1EED-E9AF-4CBB-8C20-F83CFD4B6D57</string>
+			<string>1FF0B2F1-E784-4724-B72D-5A17B94ED6CB</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>Blocks iOS over-the-air software update checks with NextDNS instant blocking (v5, no restart needed). Apple update domains are blocked immediately, so Software Update errors out fast. It will NOT say iOS is up to date - only the Apple-signed tvOS profile can do that. Remove the profile to restore updates.</string>
+	<string>Blocks iOS over-the-air software update checks with NextDNS instant blocking (v6, no restart needed). Apple update domains are blocked immediately, so Software Update errors out fast. It will NOT say iOS is up to date - only the Apple-signed tvOS profile can do that. Remove the profile to restore updates.</string>
 	<key>PayloadDisplayName</key>
 	<string>OTA Blocker DNS</string>
 	<key>PayloadIdentifier</key>
@@ -58,7 +58,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>6CFA7FF3-FD3F-41B2-B337-6EE577465419</string>
+			<string>8A29990B-60F1-4F76-A358-3167CB232314</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
