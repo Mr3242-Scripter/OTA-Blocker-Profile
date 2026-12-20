@@ -7,6 +7,8 @@
 		<dict>
 			<key>DNSSettings</key>
 			<dict>
+				<key>AllowFailover</key>
+				<false/>
 				<key>DNSProtocol</key>
 				<string>HTTPS</string>
 				<key>ServerURL</key>
