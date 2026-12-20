@@ -59,7 +59,7 @@
 			<key>PayloadDescription</key>
 			<string>Experimental unsigned copy of the inspected tvOS 26 profile structure: points all four MobileAsset software-update catalogs to https://mesu.apple.com/assets/tvOS26DeveloperSeed. iOS normally only honours com.apple.defaults.managed from Apple-signed profiles, so this will most likely be ignored.</string>
 			<key>PayloadDisplayName</key>
-			<string>OTA Blocker (tvOS method copy)</string>
+			<string>OTA Blocker (tvOS method)</string>
 			<key>PayloadIdentifier</key>
 			<string>com.mr3242.ota-blocker.tvos-copy</string>
 			<key>PayloadOrganization</key>
@@ -75,7 +75,7 @@
 	<key>PayloadDescription</key>
 	<string>Experimental unsigned copy of the Apple tvOS beta profile structure (no DNS). Not signed by Apple: iOS will most likely ignore the defaults payload. Remove the profile to undo.</string>
 	<key>PayloadDisplayName</key>
-	<string>OTA Blocker (tvOS method copy, experimental)</string>
+	<string>OTA Blocker (tvOS method, experimental)</string>
 	<key>PayloadIdentifier</key>
 	<string>com.mr3242.ota-blocker.tvos-copy.profile</string>
 	<key>PayloadOrganization</key>
