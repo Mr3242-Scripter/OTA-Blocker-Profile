@@ -34,7 +34,7 @@
   <a class="btn" style="background:#5856d6" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig">Install the DNS profile (tested: Software Update loops)</a>
   <p><strong>Tested on iOS 27.0:</strong> this DNS profile blocks the update check, but Software Update keeps spinning / loading and never says &ldquo;iOS is up to date&rdquo;. Use the tvOS profile above for the clean result.</p>
 
-  <a class="btn" style="background:#8e8e93" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker-tvOS-Copy.mobileconfig">Install the tvOS-method copy (experimental, likely ignored)</a>
+  <a class="btn" style="background:#8e8e93" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker-tvOS.mobileconfig">Install the tvOS-method copy (experimental, likely ignored)</a>
   <p>The tvOS profile uses no DNS: it is an Apple-signed <code>com.apple.defaults.managed</code> payload pointing the update catalog to tvOS. iOS only honours that payload from Apple-signed profiles, so this unsigned copy will most likely do nothing. Test one profile at a time, never together.</p>
 
   <ol>
