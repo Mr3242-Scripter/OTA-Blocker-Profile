@@ -1,46 +1,50 @@
 # OTA Blocker Profile
 
-Profil de configuration pour empêcher un iPhone de proposer / télécharger les mises à jour iOS (OTA), par exemple pour rester sur iOS 27.0 en attendant un jailbreak.
+A configuration profile to stop an iPhone from offering / downloading iOS updates (OTA), for example to stay on iOS 27.0 while waiting for a jailbreak.
 
-## ⚠️ À lire avant
+## ⚠️ Read this first
 
-Il existe deux méthodes, et elles n'ont pas la même fiabilité :
+There are two methods, and they are not equally reliable:
 
-1. **Méthode prouvée (recommandée) : le profil bêta tvOS signé par Apple.**
-   C'est la méthode utilisée depuis des années par la communauté jailbreak : le profil pointe le catalogue de mises à jour vers tvOS, l'iPhone ne trouve aucune mise à jour iOS compatible et affiche « iOS est à jour ». La version actuelle est le **profil tvOS 26** (confirmé fonctionnel à nouveau en juin 2026, page mise à jour le 6 décembre 2026).
-   - Lien d'installation (à ouvrir **dans Safari sur l'iPhone**) : https://betaprofiles.dev/install/block-ota/
-   - Ce profil est **signé par Apple** : on ne peut pas le créer ni le re-signer soi-même, donc il n'est pas hébergé dans ce repo. Il **expire** (environ un an) : après expiration, iOS recommence à chercher des mises à jour, il faut installer le profil de l'année suivante.
-   - Après installation et redémarrage, vérifie dans **Réglages → Général → Mise à jour logicielle** : ça doit afficher « iOS est à jour » même si une version plus récente existe.
+1. **Proven method (recommended): the tvOS beta profile signed by Apple.**
+   This is the method the jailbreak community has used for years: the profile points the update catalog to tvOS, the iPhone finds no compatible iOS update and shows "iOS is up to date". The current version is the **tvOS 26 profile** (confirmed working again in June 2026, page updated December 6, 2026).
+   - Install link (open it **in Safari on the iPhone**): https://betaprofiles.dev/install/block-ota/
+   - This profile is **signed by Apple**: it cannot be created or re-signed by anyone else, so it is not hosted in this repo. It **expires** (after about a year): once expired, iOS starts checking for updates again and you need to install the next year's profile.
+   - After installing and restarting, check **Settings → General → Software Update**: it should say "iOS is up to date" even if a newer version exists.
 
-2. **Profil DNS expérimental inclus dans ce repo : `OTA-Blocker.mobileconfig`**
-   Profil DNS chiffré (comme celui de SideInstaller) qui ne concerne que les domaines de mise à jour Apple (`mesu.apple.com`, `gdmf.apple.com`, `swscan.apple.com`, `appldnld.apple.com`, `xp.apple.com`) et les envoie vers un endpoint DNS-over-HTTPS qui ne répond pas comme un serveur DNS, pour empêcher leur résolution. Le reste du trafic n'est pas touché.
-   - **Non testé sur appareil réel.** iOS peut retomber sur le DNS normal si l'endpoint échoue. Ne compte pas dessus seul : vérifie le résultat dans Mise à jour logicielle, et préfère la méthode tvOS ci-dessus.
-   - Il n'installe ni VPN, ni certificat, ni MDM. Il est non signé (iOS affichera « Non signé », c'est normal pour un profil fait maison).
+2. **Experimental DNS profile included in this repo: `OTA-Blocker.mobileconfig`**
+   An encrypted DNS profile (like the one from SideInstaller) that only covers Apple's update domains (`mesu.apple.com`, `gdmf.apple.com`, `swscan.apple.com`, `appldnld.apple.com`, `xp.apple.com`) and sends them to a DNS-over-HTTPS endpoint that does not answer as a DNS server, so they fail to resolve. The rest of your traffic is untouched.
+   - **Not tested on a real device.** iOS may fall back to normal DNS if the endpoint fails. Do not rely on it alone: verify the result in Software Update, and prefer the tvOS method above.
+   - It installs no VPN, no certificate and no MDM. It is unsigned (iOS will show "Not Signed", which is normal for a homemade profile).
 
-## Avant d'installer (les deux méthodes)
+## Before installing (both methods)
 
-1. **Réglages → Général → Mise à jour logicielle → Mises à jour automatiques** : désactive le téléchargement et l'installation automatiques.
-2. Si une mise à jour est déjà téléchargée : **Réglages → Général → Stockage iPhone**, sélectionne la mise à jour iOS en attente et supprime-la.
-3. Si tu es inscrit aux bêtas : **Mise à jour logicielle → Mises à jour bêta → Désactivé**.
-4. Supprime tout ancien profil tvOS / OTA déjà installé (**Réglages → Général → VPN et gestion de l'appareil**) : un seul profil de ce type à la fois.
+1. **Settings → General → Software Update → Automatic Updates**: turn off automatic download and automatic install.
+2. If an update is already downloaded: **Settings → General → iPhone Storage**, select the pending iOS update and delete it.
+3. If you are enrolled in betas: **Software Update → Beta Updates → Off**.
+4. Remove any old tvOS / OTA profile already installed (**Settings → General → VPN & Device Management**): only one profile of this kind at a time.
 
-## Installer le profil DNS de ce repo
+## How to install the DNS profile from this repo
 
-1. Sur l'iPhone, ouvre le fichier brut dans Safari :
-   `https://raw.githubusercontent.com/Mr3242-Scripter/OTA-Blocker-Profile/main/OTA-Blocker.mobileconfig`
-   (si Safari l'affiche en texte, télécharge-le puis ouvre-le depuis l'app Fichiers / iCloud Drive)
-2. Autorise le téléchargement du profil.
-3. **Réglages → Profil téléchargé → Installer**, entre ton code, confirme.
-4. Redémarre l'iPhone.
-5. Vérifie dans **Réglages → Général → Mise à jour logicielle**. Si une mise à jour plus récente s'affiche encore, ce profil ne suffit pas sur ton appareil : installe le profil tvOS de la méthode 1.
+1. On the iPhone, open the raw file in Safari:
 
-## Retirer le profil
+   ```
+   https://raw.githubusercontent.com/Mr3242-Scripter/OTA-Blocker-Profile/main/OTA-Blocker.mobileconfig
+   ```
 
-1. **Réglages → Général → VPN et gestion de l'appareil**
-2. Sélectionne le profil (OTA Blocker ou OTA Update Blocker), **Supprimer le profil**, entre ton code.
-3. Redémarre. Les mises à jour redeviennent normales immédiatement — attention, l'iPhone peut alors proposer la dernière version d'iOS.
+   If Safari just displays it as text, download it, then open it from the Files app / iCloud Drive.
+2. Allow the profile download when iOS asks.
+3. Go to **Settings → Profile Downloaded → Install**, enter your passcode and confirm. iOS will warn that the profile is not signed — that is expected for this homemade profile.
+4. Restart the iPhone.
+5. Verify in **Settings → General → Software Update**. If a newer update still shows up, this profile is not enough on your device: install the tvOS profile from method 1 instead.
+
+## How to remove the profile
+
+1. **Settings → General → VPN & Device Management**
+2. Select the profile (OTA Blocker or OTA Update Blocker), tap **Remove Profile** and enter your passcode.
+3. Restart. Updates work normally again right away — careful, the iPhone may then offer the latest iOS version.
 
 ## Notes
 
-- Rester sur une vieille version d'iOS = pas de correctifs de sécurité. C'est un choix, par exemple en attendant un jailbreak (iOS 27.0–27.2.1 pour l'exploit Terminus / démo Slopamine A12/A13). Ne mets pas à jour vers iOS 27.3 si tu vises cette plage.
-- Aucun secret, aucun compte, aucun serveur tiers dans le profil de ce repo : juste les 5 domaines ci-dessus.
+- Staying on an old iOS version means no security fixes. That is a deliberate choice, for example while waiting for a jailbreak (iOS 27.0–27.2.1 for the Terminus exploit / Slopamine A12/A13 demo). Do not update to iOS 27.3 if you are targeting that range.
+- No secret, no account and no third-party server in this repo's profile: just the 5 domains listed above.
