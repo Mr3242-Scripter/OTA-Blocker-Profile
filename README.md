@@ -34,17 +34,17 @@ For reference only, this repo also contains `OTA-Blocker-tvOS.mobileconfig`: an 
    unsigned (with a "Not Signed" warning). It restricts encrypted DNS to only the five Apple update domains
    (`mesu.apple.com`, `gdmf.apple.com`, `swscan.apple.com`, `appldnld.apple.com`, `xp.apple.com` via
    `SupplementalMatchDomains`) and sends those queries to NextDNS (`https://dns.nextdns.io/257b93`), whose
-   denylist answers `0.0.0.0` / `::` instantly — an NXDOMAIN-style block. All other DNS stays normal.
+   denylist answers `0.0.0.0` / `::` instantly — an instant block. All other DNS stays normal.
    - Install page (open **in Safari**): https://mr3242-scripter.github.io/OTA-Blocker-Profile/
    - Direct profile link: https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig
-   - **v4 = NextDNS + NXDOMAIN-style instant block.** Earlier versions looped or timed out (v1 dead
+   - **v4 = NextDNS instant block.** Earlier versions looped or timed out (v1 dead
      endpoint, v2/v3 GitHub Pages HTTP error). v4 verified 2026-12-20: all five domains return the
      blocked `0.0.0.0` / `::` answer from NextDNS immediately. Software Update shows
      "Unable to check for updates" — it will **not** say "iOS is up to date"
      (see below for why no DNS profile can). **No restart is needed for the DNS profile**: it applies
      as soon as it is installed and selected under **Settings → General → VPN & Device Management → DNS**;
      if a check still spins, toggle Airplane Mode once to clear the cached DNS answer.
-   - **NextDNS + NXDOMAIN:** this is already the shipped profile (v4). The NextDNS config ID
+   - **NextDNS instant block:** this is already the shipped profile (v4). The NextDNS config ID
      `257b93` is public in this repo at the owner's request; anyone installing it uses that
      config's denylist for the five Apple update domains only. To use your own NextDNS config
      instead, change `ServerURL` in `OTA-Blocker.mobileconfig` to `https://dns.nextdns.io/<your-id>`
@@ -65,7 +65,7 @@ Short answer: **no.** We checked every DNS trick, and none of them can make Soft
   (same for `gdmf.apple.com`, the modern Pallas update service), which only Apple can present.
   Pointing the name at another Apple server does not help either: the server routes by hostname,
   so it serves the iOS catalog or an error, never the tvOS one.
-- **NXDOMAIN / `0.0.0.0` / a dead DoH endpoint** (what SideInstaller-style NextDNS denylists and our
+- **A blocked answer (`0.0.0.0`) / a dead DoH endpoint** (what SideInstaller-style NextDNS denylists and our
   fast-fail profile do) all produce the same result: the check cannot complete, so iOS shows
   "Unable to check for updates". That is a *failed* check, not a *successful check with no update*.
 - **"iOS is up to date" requires a valid catalog response** saying no update applies to this device.
