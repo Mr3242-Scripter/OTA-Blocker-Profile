@@ -1,112 +1,189 @@
-# OTA Blocker Profile
+<div align="center">
 
-A configuration profile to stop an iPhone from offering / downloading iOS updates (OTA), for example to stay on iOS 27.0 while waiting for a jailbreak.
+# 🛡️ OTA Blocker Profile
 
-## ⚠️ Read this first
+### Stay on your iOS. Block the update.
 
-There are two methods, and they are not equally reliable:
+A clean, installable way to stop an iPhone from offering or downloading iOS updates — for example, to remain on **iOS 27.0–27.2.1** while waiting for a jailbreak.
 
-1. **Proven method (recommended): the tvOS beta profile signed by Apple.**
-   This is the method the jailbreak community has used for years: the profile points the update catalog to tvOS, the iPhone finds no compatible iOS update and shows "iOS is up to date". The current version is the **tvOS 26 profile** (confirmed working again in June 2026, page updated December 6, 2026).
-   - Install link (open it **in Safari on the iPhone**): https://betaprofiles.dev/install/block-ota/
-   - Direct profile link: https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig
-   - This profile is **signed by Apple** and its own text says "Apple Confidential Profile. Do not distribute." with Apple copyright, so it is **not hosted / redistributed in this repo** — only linked. It cannot be created or re-signed by anyone else. It **expires** (`RemovalDate` 2027-05-20 in the current file): once expired, iOS starts checking for updates again and you need to install the next profile.
-   - After installing and restarting, check **Settings → General → Software Update**: it should say "iOS is up to date" even if a newer version exists.
+[![Install page](https://img.shields.io/badge/Install-Open%20in%20Safari-0071e3?style=for-the-badge&logo=safari&logoColor=white)](https://mr3242-scripter.github.io/OTA-Blocker-Profile/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-248a3d?style=for-the-badge&logo=github&logoColor=white)](https://mr3242-scripter.github.io/OTA-Blocker-Profile/)
+[![iOS](https://img.shields.io/badge/iOS-27.0%E2%80%9327.2.1-111111?style=for-the-badge&logo=apple&logoColor=white)](#which-method-should-you-choose)
 
-## Can we copy the tvOS method ourselves? (investigated)
+**No computer · No account · Removable at any time**
 
-Short answer: **no, not unsigned — and there is no DNS to copy.** The tvOS profile does not use DNS at all. We inspected the current file directly (`noota-26.mobileconfig` from betaprofiles.dev): it is a CMS-signed profile, "tvOS 26 Beta Software Profile", identifier `com.apple.tvos.developersoftware`, organization Apple Inc., reboot suggested, `RemovalDate` 2027-05-20. Its only payload is `com.apple.defaults.managed`, which writes managed preferences:
+</div>
 
-- `.GlobalPreferences`: `SeedGroup = PublicBeta`
-- `com.apple.seeding`: `SeedProgram = AppleSeed`
-- `com.apple.appleseed.FeedbackAssistant`: `SBIconVisibility`
-- `com.apple.MobileAsset`: `MobileAssetAssetAudience = 0fded8f8-415e-4dd2-8924-02fd0fcd4f74`, `MobileAssetSUAllowOSVersionChange`, `MobileAssetSUAllowSameVersionFullReplacement`, and four catalog URLs — `MobileAssetServerURL-…SoftwareUpdate`, `…MobileSoftwareUpdate.UpdateBrain`, `…RecoveryOSUpdate`, `…RecoveryOSUpdateBrain` — all set to `https://mesu.apple.com/assets/tvOS26DeveloperSeed`.
+---
 
-The iPhone then queries the tvOS catalog, finds no compatible iOS update, and honestly reports "iOS is up to date" instead of failing to connect. The signing certificate in the file is the **AppleCare Profile Signing Certificate** (Apple Inc., Configuration Profiles), chained to Apple Application Integration 2 CA / Apple Root CA.
+## Which method should you choose?
 
-The catch is the signature: iOS only honours `com.apple.defaults.managed` from a profile **signed by Apple** (the tvOS profiles are signed with an AppleCare certificate). An unsigned copy of the exact same structure is expected to be ignored — the payload that does all the work simply does not apply. Forging Apple's signature is not possible. A DNS-blocking profile can never show "iOS is up to date" either: it only breaks the connection, so Software Update spins / errors instead of completing a check (tested on iOS 27.0).
+|  | ⭐ tvOS profile — recommended | DNS profile |
+| --- | --- | --- |
+| **Software Update result** | **“iOS is up to date”** | **“Unable to check for updates”** |
+| **How it works** | Apple-signed profile points the update catalog to tvOS | Apple update domains are blocked instantly with NextDNS |
+| **Restart** | Yes, once during installation | **No restart** |
+| **Signed** | ✅ Signed by Apple | ⚠️ Unsigned — iOS shows “Not Signed” |
+| **Hosted here** | No — linked from betaprofiles.dev | Yes — `OTA-Blocker.mobileconfig` |
+| **Best for** | Most users | Users who do not want to restart |
 
-For reference only, this repo also contains `OTA-Blocker-tvOS.mobileconfig`: an unsigned copy of that structure (own identifiers, not claiming to be Apple). **Do not try to install it: it is invalid on iOS.** Tested on iOS 27.0 on 2026-12-20, iOS refuses it with an "invalid profile" error, because the `com.apple.defaults.managed` payload is only accepted from a profile signed by Apple. The plist itself is well-formed (valid XML, payload UUIDs present) — no edit to its keys can fix this, and signing it with a non-Apple certificate does not help either. It is kept in the repo purely as documentation of the inspected structure. The tvOS copy can never install; the installable profiles are the Apple-signed tvOS 26 profile linked above (method 1) and our own DNS profile below (method 2).
+> **Install only one method at a time.** Remove any old OTA or DNS profile first.
 
+---
 
-2. **Our own DNS profile (`OTA-Blocker.mobileconfig`, installable, unsigned).**
-   Like SideInstaller's DNS profile, this uses the `com.apple.dnsSettings.managed` payload, which iOS accepts
-   unsigned (with a "Not Signed" warning). It restricts encrypted DNS to only the five Apple update domains
-   (`mesu.apple.com`, `gdmf.apple.com`, `swscan.apple.com`, `appldnld.apple.com`, `xp.apple.com` via
-   `SupplementalMatchDomains`) and sends those queries to NextDNS (`https://dns.nextdns.io/257b93`), whose
-   denylist answers `0.0.0.0` / `::` instantly — an instant block. All other DNS stays normal.
-   - Install page (open **in Safari**): https://mr3242-scripter.github.io/OTA-Blocker-Profile/
-   - Direct profile link: https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig
-   - **v4 = NextDNS instant block.** Earlier versions looped or timed out (v1 dead
-     endpoint, v2/v3 GitHub Pages HTTP error). v4 verified 2026-12-20: all five domains return the
-     blocked `0.0.0.0` / `::` answer from NextDNS immediately. Software Update shows
-     "Unable to check for updates" — it will **not** say "iOS is up to date"
-     (see below for why no DNS profile can). **No restart is needed for the DNS profile**: it applies
-     as soon as it is installed and selected under **Settings → General → VPN & Device Management → DNS**;
-     if a check still spins, toggle Airplane Mode once to clear the cached DNS answer.
-   - **NextDNS instant block:** this is already the shipped profile (v4). The NextDNS config ID
-     `257b93` is public in this repo at the owner's request; anyone installing it uses that
-     config's denylist for the five Apple update domains only. To use your own NextDNS config
-     instead, change `ServerURL` in `OTA-Blocker.mobileconfig` to `https://dns.nextdns.io/<your-id>`
-     after adding the five domains to your denylist.
-   - Install only one method at a time: remove the tvOS profile / old DNS profile first. If iOS asks which
-     DNS to use, select **OTA Blocker DNS** in **Settings → General → VPN & Device Management → DNS**.
+## ⭐ Method 1 — Apple-signed tvOS profile
 
-## Can a DNS profile behave like the tvOS profile? (investigated 2026-12-20)
+This is the proven method used by the jailbreak community for years. The profile changes the update catalog your iPhone queries from the iOS catalog to the tvOS catalog. Because that catalog contains no compatible iPhone update, **Settings → General → Software Update** reports:
 
-Short answer: **no.** We checked every DNS trick, and none of them can make Software Update say
-"iOS is up to date":
+> **iOS is up to date**
 
-- **Redirecting `mesu.apple.com` to the tvOS catalog does not work.** DNS only changes which IP a
-  hostname resolves to — it cannot change the URL path or the asset audience. The tvOS profile works
-  because it rewrites the catalog URL itself to `https://mesu.apple.com/assets/tvOS26DeveloperSeed`
-  plus a tvOS audience UUID. A DNS answer pointing `mesu.apple.com` somewhere else still makes iOS
-  request the iOS catalog path, and TLS then requires a certificate valid for `mesu.apple.com`
-  (same for `gdmf.apple.com`, the modern Pallas update service), which only Apple can present.
-  Pointing the name at another Apple server does not help either: the server routes by hostname,
-  so it serves the iOS catalog or an error, never the tvOS one.
-- **A blocked answer (`0.0.0.0`) / a dead DoH endpoint** (what SideInstaller-style NextDNS denylists and our
-  fast-fail profile do) all produce the same result: the check cannot complete, so iOS shows
-  "Unable to check for updates". That is a *failed* check, not a *successful check with no update*.
-- **"iOS is up to date" requires a valid catalog response** saying no update applies to this device.
-  Only Apple can serve that response for `mesu`/`gdmf` hostnames, and only the Apple-signed tvOS
-  profile can tell iOS to ask a different (tvOS) catalog. That is also why installing it asks for a
-  restart, while a DNS profile applies immediately with no restart.
+### Install
 
-So the two real choices are: **tvOS signed profile** = "iOS is up to date", one restart at install;
-**our DNS profile** = no restart, updates blocked, but the check shows an error instead.
+Open this link **in Safari on your iPhone**:
 
+### [Install the tvOS 26 profile](https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig)
+
+If the direct button does not work, use the install page:
+
+### [betaprofiles.dev — Block OTA](https://betaprofiles.dev/install/block-ota/)
+
+Then:
+
+1. Tap **Allow** when iOS asks to download the configuration profile.
+2. Open **Settings → Profile Downloaded → Install** within 8 minutes.
+3. Enter your passcode and confirm.
+4. Restart when iOS asks.
+5. Open **Settings → General → Software Update** and verify that it says **“iOS is up to date.”**
+
+### Important
+
+- The current profile expires on **20 May 2027**. After that date, install the next available profile.
+- It does **not** install another iOS version, an app, or Apple TV software.
+- It only changes which Apple update catalog the iPhone queries.
+- The restart is required because iOS reloads managed system preferences during startup.
+- This Apple-signed profile says **“Do not distribute.”** It is therefore **linked, not hosted or redistributed in this repository**. Nobody else can create or re-sign it.
+
+---
+
+## Method 2 — NextDNS instant-block profile
+
+Our own unsigned DNS profile is hosted in this repository. It sends only five Apple update domains to NextDNS, where they are blocked immediately:
+
+- `mesu.apple.com`
+- `gdmf.apple.com`
+- `swscan.apple.com`
+- `appldnld.apple.com`
+- `xp.apple.com`
+
+All other DNS requests continue to use your normal resolver.
+
+### Install
+
+Open the install page **in Safari on your iPhone**:
+
+### [Open the OTA Blocker install page](https://mr3242-scripter.github.io/OTA-Blocker-Profile/)
+
+Direct profile:
+
+```text
+https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig
+```
+
+Then:
+
+1. Tap **Install the DNS profile**.
+2. Tap **Allow**.
+3. Open **Settings → Profile Downloaded → Install** within 8 minutes.
+4. Confirm the **“Not Signed”** warning. This is expected for a homemade profile.
+5. If iOS asks which DNS configuration to use, select **OTA Blocker DNS** under **Settings → General → VPN & Device Management → DNS**.
+6. Open **Settings → General → Software Update**.
+
+The expected result is:
+
+> **Unable to check for updates**
+
+That error means the update check was blocked. The DNS profile applies immediately and **does not require a restart**. If the first check still spins because of a cached answer, toggle Airplane Mode once and try again.
+
+### NextDNS configuration
+
+The shipped profile uses NextDNS configuration `257b93`, published in this repository at the owner’s request. Anyone installing it uses that configuration’s denylist for the five Apple update domains above.
+
+To use your own NextDNS configuration:
+
+1. Add the five domains to your NextDNS denylist.
+2. Edit `OTA-Blocker.mobileconfig`.
+3. Change `ServerURL` to:
+
+```text
+https://dns.nextdns.io/<your-config-id>
+```
+
+No password or account credential is included in the profile.
+
+---
 
 ## Before installing
 
-1. **Settings → General → Software Update → Automatic Updates**: turn off automatic download and automatic install.
-2. If an update is already downloaded: **Settings → General → iPhone Storage**, select the pending iOS update and delete it.
-3. If you are enrolled in betas: **Software Update → Beta Updates → Off**.
-4. Remove any old tvOS / OTA profile already installed (**Settings → General → VPN & Device Management**): only one profile of this kind at a time.
+Complete these checks first so an already-downloaded update cannot slip through:
 
-## How to install
+- [ ] **Automatic Updates off** — Settings → General → Software Update → Automatic Updates. Turn off automatic download and automatic install.
+- [ ] **Delete any pending update** — Settings → General → iPhone Storage. Select the iOS update and delete it.
+- [ ] **Beta Updates off** — Settings → General → Software Update → Beta Updates → Off, if available.
+- [ ] **Remove old profiles** — Settings → General → VPN & Device Management. Keep only one OTA-blocking method installed.
+- [ ] **Use Safari** — iOS cannot install configuration profiles from WhatsApp, Discord, TikTok, or other in-app browsers.
 
-Open the install page **in Safari on the iPhone** and tap the tvOS profile button (method 1) or the green DNS profile button (method 2):
+---
 
-```
-https://mr3242-scripter.github.io/OTA-Blocker-Profile/
-```
+## Why the DNS profile cannot say “iOS is up to date”
 
-Then go to **Settings → Profile Downloaded → Install** within 8 minutes.
+“iOS is up to date” is the result of a **successful** update check: Apple’s catalog answered and confirmed that no update applies to the device.
 
-- **tvOS profile (method 1): restart** when iOS asks — it changes managed system preferences
-  (the update catalog), which is why iOS says the device needs to restart.
-- **DNS profile (method 2): no restart.** Select **OTA Blocker DNS** under
-  **Settings → General → VPN & Device Management → DNS** if asked, then check Software Update.
-  Toggle Airplane Mode once only if the old cached answer makes the first check spin.
+DNS can only change where a hostname points. It cannot change the update-catalog URL or audience, and TLS requires a certificate for Apple’s update hostnames that only Apple can present. A DNS profile can therefore stop the check, but it cannot complete it successfully.
 
-## How to remove the profile
+The Apple-signed tvOS profile works differently: it rewrites the catalog address itself. The iPhone asks the tvOS catalog, finds no compatible iPhone update, and correctly reports that iOS is up to date.
 
-1. **Settings → General → VPN & Device Management**
-2. Select the profile (OTA Blocker or OTA Update Blocker), tap **Remove Profile** and enter your passcode.
-3. Restart after removing the tvOS profile; the DNS profile stops applying immediately with no restart. Updates work normally again right away — careful, the iPhone may then offer the latest iOS version.
+---
 
-## Notes
+## About the unsigned tvOS copy in this repository
 
-- Staying on an old iOS version means no security fixes. That is a deliberate choice, for example while waiting for a jailbreak (iOS 27.0–27.2.1 for the Terminus exploit / Slopamine A12/A13 demo). Do not update to iOS 27.3 if you are targeting that range.
-- The DNS profile uses the owner's public NextDNS config `257b93` (published at his request). Only the five Apple update domains are sent to NextDNS; all other DNS stays on your normal resolver. No password or account credential is in the profile.
+This repository also contains `OTA-Blocker-tvOS.mobileconfig`, an unsigned structural copy kept only as documentation.
+
+> **Do not install it. iOS will report it as an invalid profile.**
+
+The payload used by the real tvOS profile is accepted only when the profile is signed by Apple. Editing the copy or signing it with a non-Apple certificate cannot make it installable.
+
+The installable options are only:
+
+1. The Apple-signed tvOS profile linked above.
+2. The NextDNS profile hosted in this repository.
+
+---
+
+## Remove the profile
+
+1. Open **Settings → General → VPN & Device Management**.
+2. Select the profile.
+3. Tap **Remove Profile**.
+4. Enter your passcode.
+5. Restart after removing the tvOS profile. The DNS profile stops immediately without a restart.
+
+After removal, updates work normally again. Your iPhone may immediately offer the latest iOS version, so remove the profile only when you are ready.
+
+---
+
+## Safety notes
+
+- Staying on an older iOS version means missing Apple security fixes. Do this only as a deliberate trade-off, such as preserving a jailbreakable version.
+- If you are targeting the iOS 27.0–27.2.1 range, **do not update to iOS 27.3**.
+- Never install configuration profiles from sources you do not trust. Review this repository’s DNS profile before installing it.
+- This project is not affiliated with Apple Inc. or NextDNS.
+
+---
+
+<div align="center">
+
+### [Open the install page in Safari](https://mr3242-scripter.github.io/OTA-Blocker-Profile/)
+
+Made for staying exactly where you are.
+
+</div>
