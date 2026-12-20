@@ -19,7 +19,9 @@
   <h1>OTA Blocker Profile</h1>
   <p>Tap the button below <strong>in Safari on your iPhone</strong>. iOS will ask to download the configuration profile.</p>
 
-  <a class="btn" href="OTA-Blocker.mobileconfig">Install the DNS profile</a>
+  <a class="btn" href="https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig">Install the tvOS 26 profile (Apple-signed, recommended)</a>
+  <p>That profile is Apple-signed and marked &ldquo;Do not distribute&rdquo;, so it is linked from betaprofiles.dev, not hosted here. It is the only method that makes Software Update say &ldquo;iOS is up to date&rdquo;.</p>
+  <a class="btn" style="background:#5856d6" href="OTA-Blocker.mobileconfig">Install the DNS profile</a>
   <a class="btn" style="background:#8e8e93" href="OTA-Blocker-tvOS-Copy.mobileconfig">Install the tvOS-method copy (experimental, likely ignored)</a>
   <p>The tvOS profile uses no DNS: it is an Apple-signed <code>com.apple.defaults.managed</code> payload pointing the update catalog to tvOS. iOS only honours that payload from Apple-signed profiles, so this unsigned copy will most likely do nothing. Test one profile at a time, never together.</p>
 
