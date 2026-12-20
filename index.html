@@ -31,6 +31,14 @@
 
   <p>That profile is Apple-signed and marked &ldquo;Do not distribute&rdquo;, so it is linked directly from betaprofiles.dev, not hosted in this repository. It makes Software Update say &ldquo;iOS is up to date&rdquo;.</p>
 
+  <h2>Or install our own DNS profile</h2>
+  <p>This one is made by us, unsigned but installable (iOS will warn &ldquo;Not Signed&rdquo; &mdash; that is normal).
+  It only routes Apple update domains to a fast-failing DNS endpoint, so the update check errors out instead of
+  offering an update. It will <strong>not</strong> say &ldquo;iOS is up to date&rdquo;. Remove any old OTA/DNS profile first,
+  and install only one method at a time.</p>
+
+  <a class="btn" style="background:#34c759" href="https://mr3242-scripter.github.io/OTA-Blocker-Profile/OTA-Blocker.mobileconfig">Install the OTA Blocker DNS profile</a>
+
   <ol>
     <li>Tap <strong>Allow</strong> when iOS asks to download the profile.</li>
     <li>Open <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>, enter your passcode and confirm.</li>
