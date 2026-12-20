@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>AllowFailover</key>
+				<false/>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://mr3242-scripter.github.io/OTA-Blocker-Profile/dns-query</string>
+				<key>SupplementalMatchDomains</key>
+				<array>
+					<string>mesu.apple.com</string>
+					<string>gdmf.apple.com</string>
+					<string>swscan.apple.com</string>
+					<string>appldnld.apple.com</string>
+					<string>xp.apple.com</string>
+				</array>
+				<key>SupplementalMatchDomainsNoSearch</key>
+				<true/>
+			</dict>
+			<key>OnDemandRules</key>
+			<array>
+				<dict>
+					<key>Action</key>
+					<string>Connect</string>
+				</dict>
+			</array>
+			<key>PayloadDescription</key>
+			<string>Routes only Apple software-update domains to a fast-failing DNS-over-HTTPS endpoint so iOS cannot resolve them and the update check errors out quickly instead of spinning. All other DNS stays normal.</string>
+			<key>PayloadDisplayName</key>
+			<string>OTA Blocker DNS</string>
+			<key>PayloadIdentifier</key>
+			<string>com.mr3242.ota-blocker.dns</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>1AA8EC2B-EC7E-4D6F-946C-14C4C95E36CA</string>
+			<key>PayloadVersion</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Blocks iOS over-the-air software update checks by making Apple update domains unresolvable (fast-fail DNS v2). Experimental: verify in Settings, General, Software Update after installing. It will NOT say iOS is up to date; the check should error instead of offering an update. Remove the profile to restore updates.</string>
+	<key>PayloadDisplayName</key>
+	<string>OTA Blocker DNS</string>
+	<key>PayloadIdentifier</key>
+	<string>com.mr3242.ota-blocker</string>
+	<key>PayloadOrganization</key>
+	<string>Mr_3242</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>7087F1E2-3575-4F27-8AEF-4D07B8652097</string>
+	<key>PayloadVersion</key>
+	<integer>2</integer>
+</dict>
+</plist>
