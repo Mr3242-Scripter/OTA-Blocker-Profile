@@ -32,7 +32,7 @@
 				</dict>
 			</array>
 			<key>PayloadDescription</key>
-			<string>Routes only Apple software-update domains to a fast-failing DNS-over-HTTPS endpoint so iOS cannot resolve them and the update check errors out quickly instead of spinning. All other DNS stays normal.</string>
+			<string>Routes only Apple software-update domains to a fast-failing DNS-over-HTTPS endpoint so iOS cannot resolve them and the update check errors out quickly instead of spinning. Takes effect immediately, no restart. All other DNS stays normal.</string>
 			<key>PayloadDisplayName</key>
 			<string>OTA Blocker DNS</string>
 			<key>PayloadIdentifier</key>
@@ -40,13 +40,13 @@
 			<key>PayloadType</key>
 			<string>com.apple.dnsSettings.managed</string>
 			<key>PayloadUUID</key>
-			<string>8FD9F97D-CFA4-4EBF-8AB8-E0FD17AA2965</string>
+			<string>BEBA6FA1-CE52-4171-9E7D-6333CECFC49A</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>Blocks iOS over-the-air software update checks by making Apple update domains unresolvable (fast-fail DNS v2). Experimental: verify in Settings, General, Software Update after installing. It will NOT say iOS is up to date; the check should error instead of offering an update. Remove the profile to restore updates.</string>
+	<string>Blocks iOS over-the-air software update checks by making Apple update domains unresolvable (fast-fail DNS v3, no restart needed). Tested on iOS 27.0: Software Update says it is unable to check for updates. It will NOT say iOS is up to date - only the Apple-signed tvOS profile can do that, because it changes the update catalog itself. Remove the profile to restore updates.</string>
 	<key>PayloadDisplayName</key>
 	<string>OTA Blocker DNS</string>
 	<key>PayloadIdentifier</key>
@@ -58,7 +58,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>5F1AF13D-1C1E-4DB1-B1E5-EE853EF4F345</string>
+	<string>60E8EED7-6FCE-4AB9-93B6-1956176DED74</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
