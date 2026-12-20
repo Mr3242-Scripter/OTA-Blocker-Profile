@@ -12,6 +12,8 @@ A clean, installable way to stop an iPhone from offering or downloading iOS upda
 
 **No computer · No account · Removable at any time**
 
+`Site v5 · Updated 20 December 2026`
+
 </div>
 
 ---
