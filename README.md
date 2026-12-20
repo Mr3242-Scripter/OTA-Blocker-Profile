@@ -9,7 +9,8 @@ There are two methods, and they are not equally reliable:
 1. **Proven method (recommended): the tvOS beta profile signed by Apple.**
    This is the method the jailbreak community has used for years: the profile points the update catalog to tvOS, the iPhone finds no compatible iOS update and shows "iOS is up to date". The current version is the **tvOS 26 profile** (confirmed working again in June 2026, page updated December 6, 2026).
    - Install link (open it **in Safari on the iPhone**): https://betaprofiles.dev/install/block-ota/
-   - This profile is **signed by Apple**: it cannot be created or re-signed by anyone else, so it is not hosted in this repo. It **expires** (after about a year): once expired, iOS starts checking for updates again and you need to install the next year's profile.
+   - Direct profile link: https://betaprofiles.dev/dl/block-ota/noota-26.mobileconfig
+   - This profile is **signed by Apple** and its own text says "Apple Confidential Profile. Do not distribute." with Apple copyright, so it is **not hosted / redistributed in this repo** — only linked. It cannot be created or re-signed by anyone else. It **expires** (`RemovalDate` 2027-05-20 in the current file): once expired, iOS starts checking for updates again and you need to install the next profile.
    - After installing and restarting, check **Settings → General → Software Update**: it should say "iOS is up to date" even if a newer version exists.
 
 ## Can we copy the tvOS method ourselves? (investigated)
