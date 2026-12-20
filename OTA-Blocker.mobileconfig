@@ -40,9 +40,9 @@
 			<key>PayloadType</key>
 			<string>com.apple.dnsSettings.managed</string>
 			<key>PayloadUUID</key>
-			<string>1AA8EC2B-EC7E-4D6F-946C-14C4C95E36CA</string>
+			<string>8FD9F97D-CFA4-4EBF-8AB8-E0FD17AA2965</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
@@ -58,8 +58,8 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>7087F1E2-3575-4F27-8AEF-4D07B8652097</string>
+	<string>5F1AF13D-1C1E-4DB1-B1E5-EE853EF4F345</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>
